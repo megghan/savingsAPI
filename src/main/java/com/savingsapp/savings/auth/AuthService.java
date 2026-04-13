@@ -23,4 +23,19 @@ public class AuthService {
         );
         return userRepository.save(novoUsuario);
     }
+
+    public String login(UserLoginDTO dados) {
+
+        var usuario = userRepository.findByEmail(dados.email())
+                .orElseThrow(() -> new RuntimeException("Usuário não encontrado!"));
+
+
+        if (!passwordEncoder.matches(dados.senha(), usuario.getPassword())) {
+            throw new RuntimeException("Senha inválida!");
+        }
+
+
+        // (Depois aqui é onde vamos gerar o JWT!)
+        return "Login realizado com sucesso!";
+    }
 }
