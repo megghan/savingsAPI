@@ -18,4 +18,14 @@ public class AuthController {
         UserEntity usuarioSalvo = authService.cadastrarUsuario(dados);
         return  ResponseEntity.ok(usuarioSalvo);
     }
+
+    @PostMapping("/login")
+    public ResponseEntity login(@RequestBody UserLoginDTO dados){
+        try{
+            String mensagem = authService.login(dados);
+            return ResponseEntity.ok(mensagem);
+        } catch (RuntimeException e){
+            return ResponseEntity.status(401).body(e.getMessage());
+        }
+    }
 }

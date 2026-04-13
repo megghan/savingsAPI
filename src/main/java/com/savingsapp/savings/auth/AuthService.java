@@ -27,11 +27,11 @@ public class AuthService {
     public String login(UserLoginDTO dados) {
 
         var usuario = userRepository.findByEmail(dados.email())
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado!"));
+                .orElseThrow(() -> new RuntimeException("E-mail ou senha incorretos!"));
 
 
         if (!passwordEncoder.matches(dados.senha(), usuario.getPassword())) {
-            throw new RuntimeException("Senha inválida!");
+            throw new RuntimeException("E-mail ou senha incorretos!");
         }
 
 
