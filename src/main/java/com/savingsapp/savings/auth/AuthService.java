@@ -9,7 +9,12 @@ import org.springframework.stereotype.Service;
 public class AuthService {
     @Autowired
     private UserRepository userRepository;
-    private BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+    @Autowired
+    private TokenService tokenService;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
 
     public UserEntity cadastrarUsuario(UserRegistrationDTO dados){
         String senhaCriptografada = passwordEncoder.encode(dados.senha());
@@ -35,7 +40,7 @@ public class AuthService {
         }
 
 
-        // (Depois aqui é onde vamos gerar o JWT!)
-        return "Login realizado com sucesso!";
+
+        return tokenService.gerarToken(usuario);
     }
 }
