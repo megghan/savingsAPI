@@ -7,16 +7,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@SpringBootApplication(exclude = {DataSourceAutoConfiguration.class})
+@SpringBootApplication()
 public class SavingsApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(SavingsApplication.class, args);
 	}
 
-	@GetMapping("/hello")
-	public String hello(){
-		return "oi";
-	}
+
 
 }

@@ -16,27 +16,28 @@ public class UserEntity {
     private Long id;
 
     @Column(nullable = false)
-    public String firstName;
+    private String firstName;
 
     @Column(nullable = false, unique = true)
-    public String email;
+    private String email;
 
     @JsonIgnore
     @Column(nullable = false)
-    public String password;
+    private String password;
 
     @Column(nullable = false)
-    public float renda;
+    private float renda;
 
     @Column(nullable = false)
-    public String perfil;
+    private String perfil;
 
     public UserEntity() {}
     public UserEntity(String nome,String email, String senha,float renda, String perfil){
         this.email = email;
         this.firstName = nome;
         this.renda = renda;
-        this.password = password;
+        this.password = senha;
+        this.perfil = perfil;
     }
 
     public Long getId() {
