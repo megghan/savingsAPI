@@ -1,10 +1,12 @@
 package com.savingsapp.savings.auth;
 
+import java.math.BigDecimal;
+
 public record UserRegistrationDTO(
         String nome,
         String email,
         String senha,
-        int renda,
+        BigDecimal renda,
         String perfilInvestidor
 ) {
 

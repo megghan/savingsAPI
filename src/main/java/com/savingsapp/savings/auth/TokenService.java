@@ -21,4 +21,13 @@ public class TokenService {
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
+
+    public String getSubject(String tokenJWT) {
+        return Jwts.parserBuilder()
+                .setSigningKey(key)
+                .build()
+                .parseClaimsJws(tokenJWT)
+                .getBody()
+                .getSubject();
+    }
 }

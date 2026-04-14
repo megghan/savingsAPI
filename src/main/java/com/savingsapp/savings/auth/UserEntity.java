@@ -1,14 +1,18 @@
 package com.savingsapp.savings.auth;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+import java.math.BigDecimal;
+import java.util.Collection;
+import java.util.List;
+
 @Entity
-public class UserEntity {
+@Table(name = "users")
+public class UserEntity implements UserDetails {
     //id,nome,email,senha,renda,perfil que serão guardados no banco
 
     @Id
@@ -26,13 +30,13 @@ public class UserEntity {
     private String password;
 
     @Column(nullable = false)
-    private float renda;
+    private BigDecimal renda;
 
     @Column(nullable = false)
     private String perfil;
 
     public UserEntity() {}
-    public UserEntity(String nome,String email, String senha,float renda, String perfil){
+    public UserEntity(String nome,String email, String senha,BigDecimal renda, String perfil){
         this.email = email;
         this.firstName = nome;
         this.renda = renda;
@@ -64,8 +68,18 @@ public class UserEntity {
         this.email = email;
     }
 
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of();
+    }
+
     public String getPassword() {
         return password;
+    }
+
+    @Override
+    public String getUsername() {
+        return "";
     }
 
     public void setPassword(String password) {
@@ -76,11 +90,11 @@ public class UserEntity {
         return perfil;
     }
 
-    public void setRenda(float renda) {
+    public void setRenda(BigDecimal renda) {
         this.renda = renda;
     }
 
-    public float getRenda(){
+    public BigDecimal getRenda(){
        return renda;
     }
 
@@ -88,4 +102,12 @@ public class UserEntity {
     public void setPerfil(String perfil) {
         this.perfil = perfil;
     }
+    @Override
+    public boolean isAccountNonExpired() { return true; }
+    @Override
+    public boolean isAccountNonLocked() { return true; }
+    @Override
+    public boolean isCredentialsNonExpired() { return true; }
+    @Override
+    public boolean isEnabled() { return true; }
 }
