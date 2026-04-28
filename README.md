@@ -1,3 +1,7 @@
+Savings app
+
+
+
 SAVINGS API
 Documentação de Domínio e Requisitos
 
@@ -66,4 +70,5 @@ Auth: Gerenciamento de usuários e segurança.
 
 Ingestao: Processamento em lote de dados históricos via CSV.
 
-Transactions: Gestão de entradas e saídas individuais.
+Inteligência: Realiza calculos de gastos do usuario. quanto ele gasta por mes em cada uma das prioridades e categorias
+
