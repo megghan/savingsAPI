@@ -16,7 +16,6 @@ public record AnomaliaDTO(
 
         BigDecimal mediaDaCategoria,
 
-        /
         BigDecimal percentualAcimaMedia,
 
         LocalDate data
