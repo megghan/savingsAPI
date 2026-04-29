@@ -15,13 +15,7 @@ public class IntelligenceController {
     @Autowired
     private IntelligenceService intelligenceService;
 
-    /**
-     * Retorna a média de gastos por categoria do usuário autenticado.
-     * Aceita filtro opcional de período (ano/mês).
-     *
-     * GET /inteligencia/media-categorias
-     * GET /inteligencia/media-categorias?ano=2024&mes=3
-     */
+
     @GetMapping("/media-categorias")
     public ResponseEntity<List<MediaCategoriaDTO>> getMediaPorCategoria(
             @AuthenticationPrincipal UserEntity usuario,
@@ -32,12 +26,7 @@ public class IntelligenceController {
         return ResponseEntity.ok(resultado);
     }
 
-    /**
-     * Retorna os gastos que representam anomalias (>= 20% acima da média da categoria).
-     *
-     * GET /inteligencia/anomalias
-     * GET /inteligencia/anomalias?ano=2024&mes=3
-     */
+
     @GetMapping("/anomalias")
     public ResponseEntity<AnomaliaResponseDTO> getAnomalias(
             @AuthenticationPrincipal UserEntity usuario,
@@ -48,11 +37,7 @@ public class IntelligenceController {
         return ResponseEntity.ok(resultado);
     }
 
-    /**
-     * Retorna um relatório completo: médias + anomalias detectadas.
-     *
-     * GET /inteligencia/relatorio
-     */
+
     @GetMapping("/relatorio")
     public ResponseEntity<RelatorioIntelligenceDTO> getRelatorioCompleto(
             @AuthenticationPrincipal UserEntity usuario,

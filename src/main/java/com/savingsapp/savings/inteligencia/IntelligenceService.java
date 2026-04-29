@@ -17,15 +17,13 @@ import java.util.stream.Collectors;
 @Service
 public class IntelligenceService {
 
-    /** Limiar de anomalia: gastos 20% acima da média da categoria. */
+
     private static final BigDecimal LIMIAR_ANOMALIA = new BigDecimal("1.20");
 
     @Autowired
     private TransactionRepository transactionRepository;
 
-    // -------------------------------------------------------------------------
-    // Público
-    // -------------------------------------------------------------------------
+
 
     public List<MediaCategoriaDTO> calcularMediaPorCategoria(UserEntity usuario, Integer ano, Integer mes) {
         List<TransactionEntity> despesas = buscarDespesas(usuario, ano, mes);
@@ -47,14 +45,7 @@ public class IntelligenceService {
         return new RelatorioIntelligenceDTO(ano, mes, medias, anomaliaResponse);
     }
 
-    // -------------------------------------------------------------------------
-    // Privado
-    // -------------------------------------------------------------------------
 
-    /**
-     * Busca todas as despesas do usuário, aplicando filtro de período quando informado.
-     * Apenas transações do tipo DESPESA entram no cálculo.
-     */
     private List<TransactionEntity> buscarDespesas(UserEntity usuario, Integer ano, Integer mes) {
         List<TransactionEntity> todas = transactionRepository.findAll();
 
@@ -66,9 +57,7 @@ public class IntelligenceService {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Agrupa as despesas por categoria e calcula a média de valor por transação.
-     */
+
     private List<MediaCategoriaDTO> calcularMedias(List<TransactionEntity> despesas) {
         Map<String, List<TransactionEntity>> porCategoria = despesas.stream()
                 .collect(Collectors.groupingBy(t ->
@@ -92,10 +81,7 @@ public class IntelligenceService {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Cruza cada despesa com a média da sua categoria.
-     * Considera anomalia qualquer gasto >= 20% acima da média.
-     */
+
     private List<AnomaliaDTO> detectarAnomalias(List<TransactionEntity> despesas,
                                                  List<MediaCategoriaDTO> medias) {
         Map<String, BigDecimal> mediaPorCategoria = medias.stream()
